@@ -30,7 +30,7 @@ jobs:
       - name: Build kernel
         run: |
           GCC_BIN="$(find toolchain -name arm-linux-androideabi-gcc -type f | head -1)"
-          export CROSS_COMPILE="$(dirname "$GCC_BIN")/"
+          export CROSS_COMPILE="$(dirname "$GCC_BIN")/arm-linux-androideabi-"
           bash build_kernel.sh
 
       - name: Upload artifacts
