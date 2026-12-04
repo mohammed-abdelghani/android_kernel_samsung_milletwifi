@@ -26,12 +26,10 @@ jobs:
             https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9/archive/refs/heads/lineage-19.1.tar.gz
           tar xzf tc.tar.gz -C toolchain --strip-components=1
           find toolchain -name "arm-linux-androideabi-gcc" -type f
-          ls -la /usr/bin/python* || true
-          toolchain/bin/arm-linux-androideabi-gcc --version || true
 
       - name: Build kernel
         run: |
-          GCC_BIN="$(find toolchain -name arm-linux-androideabi-gcc -type f | head -1)"
+          GCC_BIN="$(find "$PWD/toolchain" -name arm-linux-androideabi-gcc -type f | head -1)"
           export CROSS_COMPILE="$(dirname "$GCC_BIN")/arm-linux-androideabi-"
           bash build_kernel.sh
 
