@@ -52,6 +52,7 @@
 #include <linux/show_mem_notifier.h>
 #include <linux/vmpressure.h>
 #include <linux/zcache.h>
+#include <linux/seq_file.h>
 
 #define CREATE_TRACE_POINTS
 #include <trace/events/almk.h>
