@@ -1,0 +1,45 @@
+name: Build kernel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex libssl-dev libncurses-dev
+
+      - name: Fetch ARM toolchain (gcc 4.9)
+        run: |
+          mkdir -p toolchain
+          curl -L --retry 3 -o tc.tar.gz \
+            https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9/archive/refs/heads/lineage-19.1.tar.gz
+          tar xzf tc.tar.gz -C toolchain --strip-components=1
+          find toolchain -name "arm-linux-androideabi-gcc" -type f
+
+      - name: Build kernel
+        run: |
+          GCC_BIN="$(find toolchain -name arm-linux-androideabi-gcc -type f | head -1)"
+          export CROSS_COMPILE="$(dirname "$GCC_BIN")/"
+          ./build_kernel.sh
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: kernel-output
+          path: |
+            output/arch/arm/boot/zImage
+            output/arch/arm/boot/*.dtb
+            output/arch/arm/boot/dts/**/*.dtb
+          if-no-files-found: warn
+          retention-days: 30
