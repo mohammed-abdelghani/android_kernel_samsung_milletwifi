@@ -27,7 +27,7 @@ From the repository root:
 The script exports `ARCH=arm`, resolves `CROSS_COMPILE` (repo-local `arm-linux-androideabi-4.9/bin/` or PATH), then runs:
 
 ```bash
-make O=output crdroid_milletwifi_defconfig
+make O=output arrow_milletwifi_defconfig
 make -j"$(nproc)" O=output
 ```
 
@@ -38,7 +38,7 @@ Expected outputs under `output/arch/arm/boot/`: `zImage` and one `.dtb` per mill
 ```bash
 export ARCH=arm
 export CROSS_COMPILE=/path/to/arm-linux-androideabi-
-make O=output crdroid_milletwifi_defconfig   # verified: writes .config
+make O=output arrow_milletwifi_defconfig   # verified: writes .config
 make -j"$(nproc)" O=output                    # requires cross toolchain
 make O=output arch/arm/boot/msm8226-sec-milletwifieur-r00.dtb  # single DTB (needs scripts/dtc)
 ```
@@ -48,16 +48,16 @@ make O=output arch/arm/boot/msm8226-sec-milletwifieur-r00.dtb  # single DTB (nee
 All three defconfigs were merged successfully in this environment:
 
 ```bash
-make ARCH=arm O=output crdroid_milletwifi_defconfig
+make ARCH=arm O=output arrow_milletwifi_defconfig
 make ARCH=arm O=output msm8226-sec_milletwifi_defconfig
-make ARCH=arm O=output crdroid_milletwifi_recovery_defconfig
+make ARCH=arm O=output arrow_milletwifi_recovery_defconfig
 ```
 
 Each printed `configuration written to .config` and exited 0.
 
 ## Building inside an Android tree
 
-When the kernel repository sits at `kernel/` in a crDroid tree, `device/samsung/milletwifi/BoardConfig.mk` points `TARGET_KERNEL_CONFIG` at `crdroid_milletwifi_defconfig` (and `TARGET_KERNEL_RECOVERY_CONFIG` at the recovery variant). The Android build invokes `AndroidKernel.mk`, which configures `$(KERNEL_OUT)`, builds `vmlinux`/`zImage`, installs modules and headers, and appends per-SKU DTBs. Variant/debug/SELinux defconfig fragments can be supplied through the `*_DEFCONFIG` variables described in `AndroidKernel.mk`.
+When the kernel repository sits at `kernel/` in a ArrowOS 11 tree, `device/samsung/milletwifi/BoardConfig.mk` points `TARGET_KERNEL_CONFIG` at `arrow_milletwifi_defconfig` (and `TARGET_KERNEL_RECOVERY_CONFIG` at the recovery variant). The Android build invokes `AndroidKernel.mk`, which configures `$(KERNEL_OUT)`, builds `vmlinux`/`zImage`, installs modules and headers, and appends per-SKU DTBs. Variant/debug/SELinux defconfig fragments can be supplied through the `*_DEFCONFIG` variables described in `AndroidKernel.mk`.
 
 ## CI
 
@@ -102,7 +102,7 @@ When the kernel repository sits at `kernel/` in a crDroid tree, `device/samsung/
 يضبط السكربت `ARCH=arm`، ويحدد `CROSS_COMPILE` (‏`arm-linux-androideabi-4.9/bin/` محلي أو في PATH)، ثم يشغّل:
 
 ```bash
-make O=output crdroid_milletwifi_defconfig
+make O=output arrow_milletwifi_defconfig
 make -j"$(nproc)" O=output
 ```
 
@@ -113,7 +113,7 @@ make -j"$(nproc)" O=output
 ```bash
 export ARCH=arm
 export CROSS_COMPILE=/path/to/arm-linux-androideabi-
-make O=output crdroid_milletwifi_defconfig   # تم التحقق: يكتب .config
+make O=output arrow_milletwifi_defconfig   # تم التحقق: يكتب .config
 make -j"$(nproc)" O=output                    # يتطلب سلسلة الأدوات العرضية
 make O=output arch/arm/boot/msm8226-sec-milletwifieur-r00.dtb  # DTB واحد (يحتاج scripts/dtc)
 ```
@@ -123,16 +123,16 @@ make O=output arch/arm/boot/msm8226-sec-milletwifieur-r00.dtb  # DTB واحد (�
 دُمجت ملفات defconfig الثلاثة بنجاح في هذه البيئة:
 
 ```bash
-make ARCH=arm O=output crdroid_milletwifi_defconfig
+make ARCH=arm O=output arrow_milletwifi_defconfig
 make ARCH=arm O=output msm8226-sec_milletwifi_defconfig
-make ARCH=arm O=output crdroid_milletwifi_recovery_defconfig
+make ARCH=arm O=output arrow_milletwifi_recovery_defconfig
 ```
 
 وطبع كل منها `configuration written to .config` وخرج بالرمز 0.
 
 ## البناء داخل شجرة أندرويد
 
-عندما يقع مستودع النواة في `kernel/` داخل شجرة crDroid، يشير `BoardConfig.mk` الخاص بالجهاز إلى `crdroid_milletwifi_defconfig` عبر `TARGET_KERNEL_CONFIG` (‏و`TARGET_KERNEL_RECOVERY_CONFIG` لمتغير الاسترداد). يستدعي بناء أندرويد `AndroidKernel.mk` الذي يهيّئ `$(KERNEL_OUT)`، ويبني `vmlinux`/`zImage`، ويثبّت الوحدات والترويسات، ويلحق ملفات DTB لكل SKU. ويمكن توريد أجزاء defconfig للمتغيرات/debug/SELinux عبر متغيرات `*_DEFCONFIG` الموصوفة في `AndroidKernel.mk`.
+عندما يقع مستودع النواة في `kernel/` داخل شجرة ArrowOS 11، يشير `BoardConfig.mk` الخاص بالجهاز إلى `arrow_milletwifi_defconfig` عبر `TARGET_KERNEL_CONFIG` (‏و`TARGET_KERNEL_RECOVERY_CONFIG` لمتغير الاسترداد). يستدعي بناء أندرويد `AndroidKernel.mk` الذي يهيّئ `$(KERNEL_OUT)`، ويبني `vmlinux`/`zImage`، ويثبّت الوحدات والترويسات، ويلحق ملفات DTB لكل SKU. ويمكن توريد أجزاء defconfig للمتغيرات/debug/SELinux عبر متغيرات `*_DEFCONFIG` الموصوفة في `AndroidKernel.mk`.
 
 ## التكامل المستمر (CI)
 
