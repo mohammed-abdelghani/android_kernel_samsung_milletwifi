@@ -5,7 +5,7 @@
 <a id="english"></a>
 ## English
 
-Linux 3.4 kernel for the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletwifi), used by the Pixel Experience Plus port.
+Linux 3.4 kernel for the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletwifi), used by the Pixel Experience port.
 
 [العربية](#arabic)
 
@@ -41,7 +41,7 @@ See [docs/01-architecture.md](docs/01-architecture.md) for the tree layout and b
 ```mermaid
 flowchart LR
     BL["Bootloader (stock)"] --> BI["boot.img<br/>zImage + appended DTB"]
-    BI --> AU["Android userspace<br/>(Pixel Experience Plus)"]
+    BI --> AU["Android userspace<br/>(Pixel Experience)"]
     BI --> DTB["6x DTB (r00-r05)<br/>built by AndroidKernel.mk / build_kernel.sh"]
     BI --> KM["Kernel modules<br/>.ko, vendor"]
 ```
@@ -120,7 +120,7 @@ The kernel is licensed under GPL-2.0 (see [COPYING](COPYING)); device-tree files
 
 ## Credits
 
-The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per file headers; Samsung for device-specific drivers and DTS; the Pixel Experience Plus community for the port.
+The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per file headers; Samsung for device-specific drivers and DTS; the Pixel Experience community for the port.
 
 ---
 
@@ -130,7 +130,7 @@ The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per fil
 
 ## العربية
 
-نواة Linux 3.4 لـ Samsung Galaxy Tab 4 8.0 Wi-Fi (‏milletwifi‏)، المستخدمة في نقل Pixel Experience Plus.
+نواة Linux 3.4 لـ Samsung Galaxy Tab 4 8.0 Wi-Fi (‏milletwifi‏)، المستخدمة في نقل Pixel Experience.
 
 [English](#english)
 
@@ -166,7 +166,7 @@ The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per fil
 ```
 +------------------+     +---------------------+     +----------------------+
 |  Bootloader      | --> |  boot.img (zImage + | --> |  Android userspace   |
-|  (stock)         |     |  appended DTB)      |     |  (Pixel Experience Plus)    |
+|  (stock)         |     |  appended DTB)      |     |  (Pixel Experience)    |
 +------------------+     +----------+----------+     +----------------------+
                                    |
                     +--------------+--------------+
@@ -254,6 +254,6 @@ android_kernel_samsung_milletwifi/
 
 ## الاعتمادات
 
-The Linux Foundation وCode Aurora Forum لشيفرة منصة MSM8226 وفق رؤوس الملفات؛ وSamsung لمشغّلات الجهاز وملفات DTS؛ ومجتمع Pixel Experience Plus للنقل.
+The Linux Foundation وCode Aurora Forum لشيفرة منصة MSM8226 وفق رؤوس الملفات؛ وSamsung لمشغّلات الجهاز وملفات DTS؛ ومجتمع Pixel Experience للنقل.
 
 </div>

@@ -97,7 +97,7 @@ Items mentioned in earlier project notes but not confirmed in this defconfig wer
 | ----- | --------- | ------- |
 | `aosp_milletwifi_defconfig` | صورة النواة العادية | يختاره `TARGET_KERNEL_CONFIG` في `BoardConfig.mk` الخاص بالجهاز. `CONFIG_LOCALVERSION=""` و`CONFIG_LOCALVERSION_AUTO=y` و`CONFIG_MODULES=y`. |
 | `aosp_milletwifi_recovery_defconfig` | صورة نواة الاسترداد | يختاره `TARGET_KERNEL_RECOVERY_CONFIG`. نفس إعدادات localversion/الوحدات. |
-| `msm8226-sec_milletwifi_defconfig` | تهيئة متغير Samsung الآمن | موجودة للبناء البديل/المرجعي؛ لا يشير إليها شجرة Pixel Experience Plus. |
+| `msm8226-sec_milletwifi_defconfig` | تهيئة متغير Samsung الآمن | موجودة للبناء البديل/المرجعي؛ لا يشير إليها شجرة Pixel Experience. |
 
 تندمج الملفات الثلاثة بنجاح عبر `make ARCH=arm O=<dir> <name>` — تم التحقق على جهاز التوثيق.
 
