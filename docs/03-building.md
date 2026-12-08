@@ -9,7 +9,7 @@
 
 | Tool | Version used/required | Notes |
 | ---- | --------------------- | ----- |
-| ARM cross compiler | `arm-linux-androideabi-4.9` (AOSP prebuilt from android.googlesource.com) | CI fetches it from `platform/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9`; or set `CROSS_COMPILE` |
+| ARM cross compiler | `arm-linux-androideabi-4.9` (prebuilt gcc mirrored on GitHub) | CI downloads the `LineageOS/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9` tarball; or set `CROSS_COMPILE` |
 | make | GNU make | any recent version |
 | bc, flex, bison, openssl headers, Python | host packages | installed by CI via `apt-get` |
 | dtc | built from `scripts/dtc` during the build | no system dtc required |
@@ -61,7 +61,7 @@ When the kernel repository sits at `kernel/` in a crDroid tree, `device/samsung/
 
 ## CI
 
-`.github/workflows/build-kernel.yml` runs on pushes to `main` and on manual dispatch: it installs host packages, downloads the AOSP ARM 4.9 toolchain, runs `build_kernel.sh`, and uploads `zImage` and DTBs as artifacts. The most recent recorded run on `main` succeeded.
+`.github/workflows/build-kernel.yml` runs on pushes to `main` and on manual dispatch: it installs host packages, downloads the prebuilt ARM 4.9 toolchain tarball, runs `build_kernel.sh`, and uploads `zImage` and DTBs as artifacts. The most recent recorded run on `main` succeeded.
 
 ## Troubleshooting
 
@@ -84,7 +84,7 @@ When the kernel repository sits at `kernel/` in a crDroid tree, `device/samsung/
 
 | الأداة | الإصدار المستخدم/المطلوب | ملاحظات |
 | ------ | ------------------------ | ------- |
-| مترجم ARM العرضي | `arm-linux-androideabi-4.9` (‏prebuilt من AOSP عبر android.googlesource.com) | يجلبه CI من `platform/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9`؛ أو اضبط `CROSS_COMPILE` |
+| مترجم ARM العرضي | `arm-linux-androideabi-4.9` (‏prebuilt على GitHub) | يجلبه CI من `LineageOS/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9`؛ أو اضبط `CROSS_COMPILE` |
 | make | GNU make | أي إصدار حديث |
 | bc، flex، bison، ترويسات openssl، Python | حزم المضيف | يثبّتها CI عبر `apt-get` |
 | dtc | يُبنى من `scripts/dtc` أثناء البناء | لا يلزم dtc نظامي |
@@ -136,7 +136,7 @@ make ARCH=arm O=output crdroid_milletwifi_recovery_defconfig
 
 ## التكامل المستمر (CI)
 
-يشغّل `.github/workflows/build-kernel.yml` عند الدفع إلى `main` وعند الطلب اليدوي: يثبّت حزم المضيف، ويحمّل سلسلة أدوات ARM 4.9 من AOSP، ويشغّل `build_kernel.sh`، ويرفع `zImage` وملفات DTB كعناصر مخرجات. آخر تشغيل مسجّل على `main` نجح.
+يشغّل `.github/workflows/build-kernel.yml` عند الدفع إلى `main` وعند الطلب اليدوي: يثبّت حزم المضيف، ويحمّل حزمة سلسلة أدوات ARM 4.9 الجاهزة، ويشغّل `build_kernel.sh`، ويرفع `zImage` وملفات DTB كعناصر مخرجات. آخر تشغيل مسجّل على `main` نجح.
 
 ## استكشاف الأخطاء
 
