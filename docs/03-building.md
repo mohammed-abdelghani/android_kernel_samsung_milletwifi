@@ -9,7 +9,7 @@
 
 | Tool | Version used/required | Notes |
 | ---- | --------------------- | ----- |
-| ARM cross compiler | `arm-linux-androideabi-4.9` (LineageOS prebuilt, `lineage-19.1` branch) | CI fetches it from `LineageOS/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9`; or set `CROSS_COMPILE` |
+| ARM cross compiler | `arm-linux-androideabi-4.9` (/e/OS prebuilt, `lineage-19.1` branch) | CI fetches it from `LineageOS/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9`; or set `CROSS_COMPILE` |
 | make | GNU make | any recent version |
 | bc, flex, bison, openssl headers, Python | host packages | installed by CI via `apt-get` |
 | dtc | built from `scripts/dtc` during the build | no system dtc required |
@@ -57,11 +57,11 @@ Each printed `configuration written to .config` and exited 0.
 
 ## Building inside an Android tree
 
-When the kernel repository sits at `kernel/` in a LineageOS tree, `device/samsung/milletwifi/BoardConfig.mk` points `TARGET_KERNEL_CONFIG` at `lineage_milletwifi_defconfig` (and `TARGET_KERNEL_RECOVERY_CONFIG` at the recovery variant). The Android build invokes `AndroidKernel.mk`, which configures `$(KERNEL_OUT)`, builds `vmlinux`/`zImage`, installs modules and headers, and appends per-SKU DTBs. Variant/debug/SELinux defconfig fragments can be supplied through the `*_DEFCONFIG` variables described in `AndroidKernel.mk`.
+When the kernel repository sits at `kernel/` in a /e/OS tree, `device/samsung/milletwifi/BoardConfig.mk` points `TARGET_KERNEL_CONFIG` at `lineage_milletwifi_defconfig` (and `TARGET_KERNEL_RECOVERY_CONFIG` at the recovery variant). The Android build invokes `AndroidKernel.mk`, which configures `$(KERNEL_OUT)`, builds `vmlinux`/`zImage`, installs modules and headers, and appends per-SKU DTBs. Variant/debug/SELinux defconfig fragments can be supplied through the `*_DEFCONFIG` variables described in `AndroidKernel.mk`.
 
 ## CI
 
-`.github/workflows/build-kernel.yml` runs on pushes to `main` and on manual dispatch: it installs host packages, downloads the LineageOS ARM 4.9 toolchain, runs `build_kernel.sh`, and uploads `zImage` and DTBs as artifacts. The most recent recorded run on `main` succeeded.
+`.github/workflows/build-kernel.yml` runs on pushes to `main` and on manual dispatch: it installs host packages, downloads the /e/OS ARM 4.9 toolchain, runs `build_kernel.sh`, and uploads `zImage` and DTBs as artifacts. The most recent recorded run on `main` succeeded.
 
 ## Troubleshooting
 

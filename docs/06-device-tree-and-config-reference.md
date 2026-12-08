@@ -11,7 +11,7 @@
 | ---- | -------- | ----- |
 | `lineage_milletwifi_defconfig` | Normal kernel image | Selected by `TARGET_KERNEL_CONFIG` in the device `BoardConfig.mk`. `CONFIG_LOCALVERSION=""`, `CONFIG_LOCALVERSION_AUTO=y`, `CONFIG_MODULES=y`. |
 | `lineage_milletwifi_recovery_defconfig` | Recovery kernel image | Selected by `TARGET_KERNEL_RECOVERY_CONFIG`. Same localversion/module settings. |
-| `msm8226-sec_milletwifi_defconfig` | Samsung-secured variant configuration | Present for reference/alternate builds; not referenced by the LineageOS device tree. |
+| `msm8226-sec_milletwifi_defconfig` | Samsung-secured variant configuration | Present for reference/alternate builds; not referenced by the /e/OS device tree. |
 
 All three merge cleanly with `make ARCH=arm O=<dir> <name>` — verified on the documentation machine.
 
@@ -97,7 +97,7 @@ Items mentioned in earlier project notes but not confirmed in this defconfig wer
 | ----- | --------- | ------- |
 | `lineage_milletwifi_defconfig` | صورة النواة العادية | يختاره `TARGET_KERNEL_CONFIG` في `BoardConfig.mk` الخاص بالجهاز. `CONFIG_LOCALVERSION=""` و`CONFIG_LOCALVERSION_AUTO=y` و`CONFIG_MODULES=y`. |
 | `lineage_milletwifi_recovery_defconfig` | صورة نواة الاسترداد | يختاره `TARGET_KERNEL_RECOVERY_CONFIG`. نفس إعدادات localversion/الوحدات. |
-| `msm8226-sec_milletwifi_defconfig` | تهيئة متغير Samsung الآمن | موجودة للبناء البديل/المرجعي؛ لا يشير إليها شجرة LineageOS. |
+| `msm8226-sec_milletwifi_defconfig` | تهيئة متغير Samsung الآمن | موجودة للبناء البديل/المرجعي؛ لا يشير إليها شجرة /e/OS. |
 
 تندمج الملفات الثلاثة بنجاح عبر `make ARCH=arm O=<dir> <name>` — تم التحقق على جهاز التوثيق.
 
