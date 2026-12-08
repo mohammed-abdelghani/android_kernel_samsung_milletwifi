@@ -86,7 +86,7 @@ def scan_configs():
     names = {}
     # milletwifi-only tree: crdroid + stock defconfigs
     arch_pats = (
-        r'crdroid_*_defconfig',
+        r'aosp_*_defconfig',
         r'msm8226-sec_defconfig',
         )
     for p in arch_pats:

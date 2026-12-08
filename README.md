@@ -5,7 +5,7 @@
 <a id="english"></a>
 ## English
 
-Linux 3.4 kernel for the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletwifi), used by the crDroid 11 port.
+Linux 3.4 kernel for the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletwifi), used by the Pixel Experience Plus port.
 
 [العربية](#arabic)
 
@@ -13,7 +13,7 @@ Linux 3.4 kernel for the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletwifi), used by th
 
 This repository contains a Linux 3.4.113 kernel tree derived from the Samsung/Qualcomm MSM8226 (Snapdragon 400) platform sources, trimmed and tuned for the `milletwifi` device (SM-T330). It provides:
 
-- Three ARM defconfigs: `crdroid_milletwifi_defconfig` (normal image), `crdroid_milletwifi_recovery_defconfig` (recovery image), and `msm8226-sec_milletwifi_defconfig`.
+- Three ARM defconfigs: `aosp_milletwifi_defconfig` (normal image), `aosp_milletwifi_recovery_defconfig` (recovery image), and `msm8226-sec_milletwifi_defconfig`.
 - Device-tree sources for six board revisions (`msm8226-sec-milletwifieur-r00` through `r05`) under `arch/arm/boot/dts/msm8226/`.
 - MSM8226 machine support including `board-millet-gpiomux.c` pin-mux configuration for milletwifi.
 - Two build paths: a standalone script (`build_kernel.sh`) for direct kernel builds, and `AndroidKernel.mk` for builds inside an Android source tree.
@@ -41,7 +41,7 @@ See [docs/01-architecture.md](docs/01-architecture.md) for the tree layout and b
 ```mermaid
 flowchart LR
     BL["Bootloader (stock)"] --> BI["boot.img<br/>zImage + appended DTB"]
-    BI --> AU["Android userspace<br/>(crDroid 11)"]
+    BI --> AU["Android userspace<br/>(Pixel Experience Plus)"]
     BI --> DTB["6x DTB (r00-r05)<br/>built by AndroidKernel.mk / build_kernel.sh"]
     BI --> KM["Kernel modules<br/>.ko, vendor"]
 ```
@@ -50,7 +50,7 @@ flowchart LR
 
 | Device (codename / model) | SoC | Architecture | DTS file | defconfig | UART / console | Storage | Build verified | Runtime verified | Hardware status |
 | ------------------------- | --- | ------------ | -------- | --------- | -------------- | ------- | -------------- | ---------------- | --------------- |
-| milletwifi / SM-T330 (Tab 4 8.0 Wi-Fi) | Qualcomm MSM8226 (Snapdragon 400) | ARMv7 | `arch/arm/boot/dts/msm8226/msm8226-sec-milletwifieur-r00.dts` (six SKU revisions r00–r05) | `arch/arm/configs/crdroid_milletwifi_defconfig` | Not documented in this repository | eMMC | defconfig merge only; full build via CI on `main` reported green | No — no emulator target | Not tested on hardware |
+| milletwifi / SM-T330 (Tab 4 8.0 Wi-Fi) | Qualcomm MSM8226 (Snapdragon 400) | ARMv7 | `arch/arm/boot/dts/msm8226/msm8226-sec-milletwifieur-r00.dts` (six SKU revisions r00–r05) | `arch/arm/configs/aosp_milletwifi_defconfig` | Not documented in this repository | eMMC | defconfig merge only; full build via CI on `main` reported green | No — no emulator target | Not tested on hardware |
 
 ## Getting started
 
@@ -60,7 +60,7 @@ Requirements for a standalone build: an ARM cross toolchain (`arm-linux-androide
 # Standalone build (from repository root):
 ./build_kernel.sh
 # or manually:
-make ARCH=arm O=output crdroid_milletwifi_defconfig
+make ARCH=arm O=output aosp_milletwifi_defconfig
 make -j"$(nproc)" ARCH=arm O=output
 ```
 
@@ -120,7 +120,7 @@ The kernel is licensed under GPL-2.0 (see [COPYING](COPYING)); device-tree files
 
 ## Credits
 
-The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per file headers; Samsung for device-specific drivers and DTS; the crDroid community for the port.
+The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per file headers; Samsung for device-specific drivers and DTS; the Pixel Experience Plus community for the port.
 
 ---
 
@@ -130,7 +130,7 @@ The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per fil
 
 ## العربية
 
-نواة Linux 3.4 لـ Samsung Galaxy Tab 4 8.0 Wi-Fi (‏milletwifi‏)، المستخدمة في نقل crDroid 11.
+نواة Linux 3.4 لـ Samsung Galaxy Tab 4 8.0 Wi-Fi (‏milletwifi‏)، المستخدمة في نقل Pixel Experience Plus.
 
 [English](#english)
 
@@ -138,7 +138,7 @@ The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per fil
 
 يحتوي هذا المستودع على شجرة نواة Linux 3.4.113 مشتقة من مصادر منصة Samsung/Qualcomm MSM8226 (‏Snapdragon 400‏)، ومقتطعة ومضبوطة لجهاز `milletwifi` (‏SM-T330‏). ويوفّر:
 
-- ثلاثة defconfig لمعمارية ARM: `crdroid_milletwifi_defconfig` (‏الصورة العادية)، و`crdroid_milletwifi_recovery_defconfig` (‏صورة الاسترداد)، و`msm8226-sec_milletwifi_defconfig`.
+- ثلاثة defconfig لمعمارية ARM: `aosp_milletwifi_defconfig` (‏الصورة العادية)، و`aosp_milletwifi_recovery_defconfig` (‏صورة الاسترداد)، و`msm8226-sec_milletwifi_defconfig`.
 - مصادر شجرة الأجهزة لستة إصدارات لوحة (`msm8226-sec-milletwifieur-r00` إلى `r05`) تحت `arch/arm/boot/dts/msm8226/`.
 - دعم منصة MSM8226 بما فيه `board-millet-gpiomux.c` لتكوين الأطراف (pin-mux) الخاص بـ milletwifi.
 - مسارا بناء: سكربت مستقل (`build_kernel.sh`) لبناء النواة مباشرة، و`AndroidKernel.mk` للبناء داخل شجرة مصدر أندرويد.
@@ -166,7 +166,7 @@ The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per fil
 ```
 +------------------+     +---------------------+     +----------------------+
 |  Bootloader      | --> |  boot.img (zImage + | --> |  Android userspace   |
-|  (stock)         |     |  appended DTB)      |     |  (crDroid 11)    |
+|  (stock)         |     |  appended DTB)      |     |  (Pixel Experience Plus)    |
 +------------------+     +----------+----------+     +----------------------+
                                    |
                     +--------------+--------------+
@@ -184,7 +184,7 @@ The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per fil
 
 | الجهاز (الاسم الرمزي / الطراز) | المعالج | المعمارية | ملف DTS | defconfig | UART / وحدة التحكم | التخزين | التحقق من البناء | التحقق من التشغيل | حالة العتاد الفعلي |
 | ----------------------------- | ------ | --------- | ------- | --------- | ------------------ | ------- | ---------------- | ----------------- | ----------------- |
-| milletwifi / SM-T330 (‏Tab 4 8.0 Wi-Fi) | Qualcomm MSM8226 (Snapdragon 400) | ARMv7 | `arch/arm/boot/dts/msm8226/msm8226-sec-milletwifieur-r00.dts` (‏ستة إصدارات SKU‏ r00–r05) | `arch/arm/configs/crdroid_milletwifi_defconfig` | غير موثّق في هذا المستودع | eMMC | دمج defconfig فقط؛ والبناء الكامل عبر CI على `main` مذكور أنه نجح | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
+| milletwifi / SM-T330 (‏Tab 4 8.0 Wi-Fi) | Qualcomm MSM8226 (Snapdragon 400) | ARMv7 | `arch/arm/boot/dts/msm8226/msm8226-sec-milletwifieur-r00.dts` (‏ستة إصدارات SKU‏ r00–r05) | `arch/arm/configs/aosp_milletwifi_defconfig` | غير موثّق في هذا المستودع | eMMC | دمج defconfig فقط؛ والبناء الكامل عبر CI على `main` مذكور أنه نجح | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
 
 ## البدء السريع
 
@@ -194,7 +194,7 @@ The Linux Foundation and Code Aurora Forum for the MSM8226 platform code per fil
 # بناء مستقل (من جذر المستودع):
 ./build_kernel.sh
 # أو يدويًا:
-make ARCH=arm O=output crdroid_milletwifi_defconfig
+make ARCH=arm O=output aosp_milletwifi_defconfig
 make -j"$(nproc)" ARCH=arm O=output
 ```
 
@@ -254,6 +254,6 @@ android_kernel_samsung_milletwifi/
 
 ## الاعتمادات
 
-The Linux Foundation وCode Aurora Forum لشيفرة منصة MSM8226 وفق رؤوس الملفات؛ وSamsung لمشغّلات الجهاز وملفات DTS؛ ومجتمع crDroid للنقل.
+The Linux Foundation وCode Aurora Forum لشيفرة منصة MSM8226 وفق رؤوس الملفات؛ وSamsung لمشغّلات الجهاز وملفات DTS؛ ومجتمع Pixel Experience Plus للنقل.
 
 </div>
