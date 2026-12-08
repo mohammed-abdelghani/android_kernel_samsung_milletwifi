@@ -1,0 +1,30 @@
+<!-- SPDX-License-Identifier: GPL-2.0-only -->
+
+# NOTICE — android_kernel_samsung_milletwifi
+
+<a id="english"></a>
+## English
+
+## Copyright and attribution
+
+- Kernel source is licensed under GPL-2.0; see `COPYING`.
+- Device-tree and machine files derive from The Linux Foundation / Code Aurora Forum MSM8226 platform code and Samsung downstream sources, per file headers.
+- The kernel tree is based on Linux 3.4.113 ("Saber-toothed Squirrel").
+- Device hardware: Samsung Galaxy Tab 4 8.0 Wi-Fi (SM-T330), Qualcomm MSM8226.
+
+---
+
+<a id="arabic"></a>
+
+<div dir="rtl" lang="ar">
+
+## العربية
+
+## حقوق النشر والإسناد
+
+- شيفرة النواة مرخّصة بـ GPL-2.0؛ راجع `COPYING`.
+- ملفات شجرة الأجهزة والآلات مشتقة من شيفرة منصة MSM8226 الخاصة بـ The Linux Foundation / Code Aurora Forum ومصادر Samsung اللاحقة، وفق رؤوس الملفات.
+- شجرة النواة مبنية على Linux 3.4.113 (‏"Saber-toothed Squirrel").
+- عتاد الجهاز: Samsung Galaxy Tab 4 8.0 Wi-Fi (‏SM-T330) بمعالج Qualcomm MSM8226.
+
+</div>
