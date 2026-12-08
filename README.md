@@ -38,21 +38,12 @@ See [docs/01-architecture.md](docs/01-architecture.md) for the tree layout and b
 
 ## Architecture
 
-```
-+------------------+     +---------------------+     +----------------------+
-|  Bootloader      | --> |  boot.img (zImage + | --> |  Android userspace   |
-|  (stock)         |     |  appended DTB)      |     |  (crDroid 11)    |
-+------------------+     +----------+----------+     +----------------------+
-                                   |
-                    +--------------+--------------+
-                    |                             |
-            +-------v--------+            +-------v--------+
-            | 6x DTB (r00-   |            | Kernel modules |
-            | r05) built by  |            | (.ko, vendor)  |
-            | AndroidKernel  |            +----------------+
-            | .mk / build_   |
-            | kernel.sh      |
-            +----------------+
+```mermaid
+flowchart LR
+    BL["Bootloader (stock)"] --> BI["boot.img<br/>zImage + appended DTB"]
+    BI --> AU["Android userspace<br/>(crDroid 11)"]
+    BI --> DTB["6x DTB (r00-r05)<br/>built by AndroidKernel.mk / build_kernel.sh"]
+    BI --> KM["Kernel modules<br/>.ko, vendor"]
 ```
 
 ## Devices
