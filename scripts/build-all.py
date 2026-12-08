@@ -84,7 +84,7 @@ def update_config(file, str):
 def scan_configs():
     """Get the full list of defconfigs appropriate for this tree."""
     names = {}
-    # milletwifi-only tree: crdroid + stock defconfigs
+    # milletwifi-only tree: aosp + stock defconfigs
     arch_pats = (
         r'aosp_*_defconfig',
         r'msm8226-sec_defconfig',
