@@ -28,7 +28,7 @@ JOBS=$(nproc 2>/dev/null || echo 4)
 
 mkdir -p output
 
-make -C "$(pwd)" O=output crdroid_milletwifi_defconfig
+make -C "$(pwd)" O=output evolution_milletwifi_defconfig
 make -j"${JOBS}" -C "$(pwd)" O=output
 
 echo "Build complete. Outputs in output/arch/arm/boot/:"
