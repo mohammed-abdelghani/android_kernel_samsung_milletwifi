@@ -9,7 +9,7 @@
 
 | Tool | Version used/required | Notes |
 | ---- | --------------------- | ----- |
-| ARM cross compiler | `arm-linux-androideabi-4.9` (LineageOS prebuilt, `lineage-19.1` branch) | CI fetches it from `LineageOS/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9`; or set `CROSS_COMPILE` |
+| ARM cross compiler | `arm-linux-androideabi-4.9` (AOSP prebuilt from android.googlesource.com) | CI fetches it from `platform/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9`; or set `CROSS_COMPILE` |
 | make | GNU make | any recent version |
 | bc, flex, bison, openssl headers, Python | host packages | installed by CI via `apt-get` |
 | dtc | built from `scripts/dtc` during the build | no system dtc required |
@@ -27,7 +27,7 @@ From the repository root:
 The script exports `ARCH=arm`, resolves `CROSS_COMPILE` (repo-local `arm-linux-androideabi-4.9/bin/` or PATH), then runs:
 
 ```bash
-make O=output lineage_milletwifi_defconfig
+make O=output milletwifi_defconfig
 make -j"$(nproc)" O=output
 ```
 
@@ -38,7 +38,7 @@ Expected outputs under `output/arch/arm/boot/`: `zImage` and one `.dtb` per mill
 ```bash
 export ARCH=arm
 export CROSS_COMPILE=/path/to/arm-linux-androideabi-
-make O=output lineage_milletwifi_defconfig   # verified: writes .config
+make O=output milletwifi_defconfig   # verified: writes .config
 make -j"$(nproc)" O=output                    # requires cross toolchain
 make O=output arch/arm/boot/msm8226-sec-milletwifieur-r00.dtb  # single DTB (needs scripts/dtc)
 ```
@@ -48,20 +48,20 @@ make O=output arch/arm/boot/msm8226-sec-milletwifieur-r00.dtb  # single DTB (nee
 All three defconfigs were merged successfully in this environment:
 
 ```bash
-make ARCH=arm O=output lineage_milletwifi_defconfig
+make ARCH=arm O=output milletwifi_defconfig
 make ARCH=arm O=output msm8226-sec_milletwifi_defconfig
-make ARCH=arm O=output lineage_milletwifi_recovery_defconfig
+make ARCH=arm O=output milletwifi_recovery_defconfig
 ```
 
 Each printed `configuration written to .config` and exited 0.
 
 ## Building inside an Android tree
 
-When the kernel repository sits at `kernel/` in a LineageOS tree, `device/samsung/milletwifi/BoardConfig.mk` points `TARGET_KERNEL_CONFIG` at `lineage_milletwifi_defconfig` (and `TARGET_KERNEL_RECOVERY_CONFIG` at the recovery variant). The Android build invokes `AndroidKernel.mk`, which configures `$(KERNEL_OUT)`, builds `vmlinux`/`zImage`, installs modules and headers, and appends per-SKU DTBs. Variant/debug/SELinux defconfig fragments can be supplied through the `*_DEFCONFIG` variables described in `AndroidKernel.mk`.
+When the kernel repository sits at `kernel/` in an Android tree, `device/samsung/milletwifi/BoardConfig.mk` points `TARGET_KERNEL_CONFIG` at `milletwifi_defconfig` (and `TARGET_KERNEL_RECOVERY_CONFIG` at the recovery variant). The Android build invokes `AndroidKernel.mk`, which configures `$(KERNEL_OUT)`, builds `vmlinux`/`zImage`, installs modules and headers, and appends per-SKU DTBs. Variant/debug/SELinux defconfig fragments can be supplied through the `*_DEFCONFIG` variables described in `AndroidKernel.mk`.
 
 ## CI
 
-`.github/workflows/build-kernel.yml` runs on pushes to `main` and on manual dispatch: it installs host packages, downloads the LineageOS ARM 4.9 toolchain, runs `build_kernel.sh`, and uploads `zImage` and DTBs as artifacts. The most recent recorded run on `main` succeeded.
+`.github/workflows/build-kernel.yml` runs on pushes to `main` and on manual dispatch: it installs host packages, downloads the AOSP ARM 4.9 toolchain, runs `build_kernel.sh`, and uploads `zImage` and DTBs as artifacts. The most recent recorded run on `main` succeeded.
 
 ## Troubleshooting
 
@@ -84,7 +84,7 @@ When the kernel repository sits at `kernel/` in a LineageOS tree, `device/samsun
 
 | الأداة | الإصدار المستخدم/المطلوب | ملاحظات |
 | ------ | ------------------------ | ------- |
-| مترجم ARM العرضي | `arm-linux-androideabi-4.9` (‏prebuilt من LineageOS، فرع `lineage-19.1`) | يجلبه CI من `LineageOS/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9`؛ أو اضبط `CROSS_COMPILE` |
+| مترجم ARM العرضي | `arm-linux-androideabi-4.9` (‏prebuilt من AOSP عبر android.googlesource.com) | يجلبه CI من `platform/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9`؛ أو اضبط `CROSS_COMPILE` |
 | make | GNU make | أي إصدار حديث |
 | bc، flex، bison، ترويسات openssl، Python | حزم المضيف | يثبّتها CI عبر `apt-get` |
 | dtc | يُبنى من `scripts/dtc` أثناء البناء | لا يلزم dtc نظامي |
@@ -102,7 +102,7 @@ When the kernel repository sits at `kernel/` in a LineageOS tree, `device/samsun
 يضبط السكربت `ARCH=arm`، ويحدد `CROSS_COMPILE` (‏`arm-linux-androideabi-4.9/bin/` محلي أو في PATH)، ثم يشغّل:
 
 ```bash
-make O=output lineage_milletwifi_defconfig
+make O=output milletwifi_defconfig
 make -j"$(nproc)" O=output
 ```
 
@@ -113,7 +113,7 @@ make -j"$(nproc)" O=output
 ```bash
 export ARCH=arm
 export CROSS_COMPILE=/path/to/arm-linux-androideabi-
-make O=output lineage_milletwifi_defconfig   # تم التحقق: يكتب .config
+make O=output milletwifi_defconfig   # تم التحقق: يكتب .config
 make -j"$(nproc)" O=output                    # يتطلب سلسلة الأدوات العرضية
 make O=output arch/arm/boot/msm8226-sec-milletwifieur-r00.dtb  # DTB واحد (يحتاج scripts/dtc)
 ```
@@ -123,20 +123,20 @@ make O=output arch/arm/boot/msm8226-sec-milletwifieur-r00.dtb  # DTB واحد (�
 دُمجت ملفات defconfig الثلاثة بنجاح في هذه البيئة:
 
 ```bash
-make ARCH=arm O=output lineage_milletwifi_defconfig
+make ARCH=arm O=output milletwifi_defconfig
 make ARCH=arm O=output msm8226-sec_milletwifi_defconfig
-make ARCH=arm O=output lineage_milletwifi_recovery_defconfig
+make ARCH=arm O=output milletwifi_recovery_defconfig
 ```
 
 وطبع كل منها `configuration written to .config` وخرج بالرمز 0.
 
 ## البناء داخل شجرة أندرويد
 
-عندما يقع مستودع النواة في `kernel/` داخل شجرة LineageOS، يشير `BoardConfig.mk` الخاص بالجهاز إلى `lineage_milletwifi_defconfig` عبر `TARGET_KERNEL_CONFIG` (‏و`TARGET_KERNEL_RECOVERY_CONFIG` لمتغير الاسترداد). يستدعي بناء أندرويد `AndroidKernel.mk` الذي يهيّئ `$(KERNEL_OUT)`، ويبني `vmlinux`/`zImage`، ويثبّت الوحدات والترويسات، ويلحق ملفات DTB لكل SKU. ويمكن توريد أجزاء defconfig للمتغيرات/debug/SELinux عبر متغيرات `*_DEFCONFIG` الموصوفة في `AndroidKernel.mk`.
+عندما يقع مستودع النواة في `kernel/` داخل شجرة أندرويد، يشير `BoardConfig.mk` الخاص بالجهاز إلى `milletwifi_defconfig` عبر `TARGET_KERNEL_CONFIG` (‏و`TARGET_KERNEL_RECOVERY_CONFIG` لمتغير الاسترداد). يستدعي بناء أندرويد `AndroidKernel.mk` الذي يهيّئ `$(KERNEL_OUT)`، ويبني `vmlinux`/`zImage`، ويثبّت الوحدات والترويسات، ويلحق ملفات DTB لكل SKU. ويمكن توريد أجزاء defconfig للمتغيرات/debug/SELinux عبر متغيرات `*_DEFCONFIG` الموصوفة في `AndroidKernel.mk`.
 
 ## التكامل المستمر (CI)
 
-يشغّل `.github/workflows/build-kernel.yml` عند الدفع إلى `main` وعند الطلب اليدوي: يثبّت حزم المضيف، ويحمّل سلسلة أدوات ARM 4.9 من LineageOS، ويشغّل `build_kernel.sh`، ويرفع `zImage` وملفات DTB كعناصر مخرجات. آخر تشغيل مسجّل على `main` نجح.
+يشغّل `.github/workflows/build-kernel.yml` عند الدفع إلى `main` وعند الطلب اليدوي: يثبّت حزم المضيف، ويحمّل سلسلة أدوات ARM 4.9 من AOSP، ويشغّل `build_kernel.sh`، ويرفع `zImage` وملفات DTB كعناصر مخرجات. آخر تشغيل مسجّل على `main` نجح.
 
 ## استكشاف الأخطاء
 
