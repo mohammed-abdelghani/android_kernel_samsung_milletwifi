@@ -7,7 +7,7 @@
 
 ## How to contribute
 
-Submit changes as pull requests to the GitHub repository (`github.com/mohammed-abdelghani/android_kernel_samsung_milletwifi`), targeting `lineage-18.1` or `main` as appropriate.
+Submit changes as pull requests to the GitHub repository (`github.com/mohammed-abdelghani/android_kernel_samsung_milletwifi`), targeting `crdroid-11` or `main` as appropriate.
 
 ## Kernel code rules
 
@@ -35,7 +35,7 @@ Follow the existing history: short imperative subjects such as `kernel: enable t
 
 ## كيفية المساهمة
 
-قدّم التغييرات كطلبات سحب إلى مستودع GitHub (`github.com/mohammed-abdelghani/android_kernel_samsung_milletwifi`) مستهدفًا `lineage-18.1` أو `main` حسب المناسبة.
+قدّم التغييرات كطلبات سحب إلى مستودع GitHub (`github.com/mohammed-abdelghani/android_kernel_samsung_milletwifi`) مستهدفًا `crdroid-11` أو `main` حسب المناسبة.
 
 ## قواعد شيفرة النواة
 

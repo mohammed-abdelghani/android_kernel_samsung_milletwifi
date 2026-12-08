@@ -19,7 +19,7 @@ This document describes the structure of this kernel tree and how it is built fo
 | `arch/arm/configs/` | Three milletwifi defconfigs plus the full upstream defconfig set. |
 | `android/` | `configs/android-base.cfg` and `android-recommended.cfg` fragments and a README describing `scripts/kconfig/merge_config.sh` usage. |
 | `AndroidKernel.mk` | Makefile glue used when the kernel is built inside an Android source tree (`make -C kernel O=...`). Handles defconfig fragments (`VARIANT_DEFCONFIG`, `DEBUG_DEFCONFIG`, `SELINUX_DEFCONFIG`, `SELINUX_LOG_DEFCONFIG`, `TIMA_DEFCONFIG`), modules install, headers install, and appends DTBs to `zImage`. |
-| `build_kernel.sh` | Standalone build script: sets `ARCH=arm`, locates `arm-linux-androideabi-4.9` in the repo root or `CROSS_COMPILE`, builds `lineage_milletwifi_defconfig` into `output/`, then compiles `zImage` and DTBs. |
+| `build_kernel.sh` | Standalone build script: sets `ARCH=arm`, locates `arm-linux-androideabi-4.9` in the repo root or `CROSS_COMPILE`, builds `crdroid_milletwifi_defconfig` into `output/`, then compiles `zImage` and DTBs. |
 | `drivers/`, `kernel/`, `mm/`, `fs/`, `net/`, etc. | Upstream Linux 3.4 sources with Samsung/Qualcomm downstream modifications. |
 | `COPYING` | GPL-2.0 license text. |
 | `Documentation/` | Upstream kernel documentation — not project documentation. |
@@ -29,12 +29,12 @@ This document describes the structure of this kernel tree and how it is built fo
 ### Standalone (`build_kernel.sh`)
 
 1. Resolve `CROSS_COMPILE` (repo-local `arm-linux-androideabi-4.9/` or PATH).
-2. `make O=output lineage_milletwifi_defconfig`
+2. `make O=output crdroid_milletwifi_defconfig`
 3. `make -j$(nproc) O=output` → `output/arch/arm/boot/zImage` plus per-SKU `.dtb` files via the `dtbs`/append logic.
 
 ### Inside an Android tree (`AndroidKernel.mk`)
 
-1. The device `BoardConfig.mk` sets `TARGET_KERNEL_CONFIG` (`lineage_milletwifi_defconfig`) and `TARGET_KERNEL_SOURCE := kernel`.
+1. The device `BoardConfig.mk` sets `TARGET_KERNEL_CONFIG` (`crdroid_milletwifi_defconfig`) and `TARGET_KERNEL_SOURCE := kernel`.
 2. The Android build invokes `AndroidKernel.mk`, which configures `$(KERNEL_OUT)` with the defconfig and optional variant/debug/SELinux fragments, builds `vmlinux`, installs modules to `system/lib/modules`, installs headers, then runs `append-dtb`: for every `msm8226-sec-milletwifieur*.dts` it calls the freshly built `scripts/dtc/dtc` with `-p 1024` and concatenates `zImage + dtb` into per-SKU `zImage-dtb`-style outputs.
 
 ## Device-tree selection
@@ -69,7 +69,7 @@ All six `r00`–`r05` DTS files are compiled; the bootloader selects the matchin
 | `arch/arm/configs/` | ثلاثة defconfig لـ milletwifi إضافة إلى مجموعة defconfig المنبع الكاملة. |
 | `android/` | الجزآن `configs/android-base.cfg` و`configs/android-recommended.cfg` وملف README يصف استخدام `scripts/kconfig/merge_config.sh`. |
 | `AndroidKernel.mk` | ربط makefile يُستخدم عند بناء النواة داخل شجرة مصدر أندرويد (`make -C kernel O=...`). يعالج أجزاء defconfig (`VARIANT_DEFCONFIG` و`DEBUG_DEFCONFIG` و`SELINUX_DEFCONFIG` و`SELINUX_LOG_DEFCONFIG` و`TIMA_DEFCONFIG`)، وتثبيت الوحدات، وتثبيت الترويسات، وإلحاق ملفات DTB بـ `zImage`. |
-| `build_kernel.sh` | سكربت البناء المستقل: يضبط `ARCH=arm`، ويحدد `arm-linux-androideabi-4.9` في جذر المستودع أو `CROSS_COMPILE`، ويبني `lineage_milletwifi_defconfig` في `output/`، ثم يترجم `zImage` وملفات DTB. |
+| `build_kernel.sh` | سكربت البناء المستقل: يضبط `ARCH=arm`، ويحدد `arm-linux-androideabi-4.9` في جذر المستودع أو `CROSS_COMPILE`، ويبني `crdroid_milletwifi_defconfig` في `output/`، ثم يترجم `zImage` وملفات DTB. |
 | `drivers/`، `kernel/`، `mm/`، `fs/`، `net/` إلخ. | مصادر Linux 3.4 من المنبع مع تعديلات Samsung/Qualcomm اللاحقة. |
 | `COPYING` | نص رخصة GPL-2.0. |
 | `Documentation/` | وثائق النواة من المنبع — ليست وثائق المشروع. |
@@ -79,12 +79,12 @@ All six `r00`–`r05` DTS files are compiled; the bootloader selects the matchin
 ### مستقل (`build_kernel.sh`)
 
 1. حلّ `CROSS_COMPILE` (‏`arm-linux-androideabi-4.9/` محلي أو في PATH).
-2. `make O=output lineage_milletwifi_defconfig`
+2. `make O=output crdroid_milletwifi_defconfig`
 3. `make -j$(nproc) O=output` ← ينتج `output/arch/arm/boot/zImage` إضافة إلى ملفات `.dtb` لكل SKU عبر منطق `dtbs`/الإلحاق.
 
 ### داخل شجرة أندرويد (`AndroidKernel.mk`)
 
-1. يضبط `BoardConfig.mk` الخاص بالجهاز `TARGET_KERNEL_CONFIG` (‏`lineage_milletwifi_defconfig`) و`TARGET_KERNEL_SOURCE := kernel`.
+1. يضبط `BoardConfig.mk` الخاص بالجهاز `TARGET_KERNEL_CONFIG` (‏`crdroid_milletwifi_defconfig`) و`TARGET_KERNEL_SOURCE := kernel`.
 2. يستدعي بناء أندرويد `AndroidKernel.mk` الذي يهيّئ `$(KERNEL_OUT)` بالـ defconfig وأجزاء variant/debug/SELinux الاختيارية، ويبني `vmlinux`، ويثبّت الوحدات في `system/lib/modules`، ويثبّت الترويسات، ثم يشغّل `append-dtb`: لكل `msm8226-sec-milletwifieur*.dts` يستدعي `scripts/dtc/dtc` المبني حديثًا مع `-p 1024` ويلحق `zImage + dtb` في مخرجات مدمجة لكل SKU.
 
 ## اختيار شجرة الأجهزة

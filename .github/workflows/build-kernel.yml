@@ -22,9 +22,9 @@ jobs:
       - name: Fetch ARM toolchain (gcc 4.9)
         run: |
           mkdir -p toolchain
-          curl -L --retry 3 -o tc.tar.gz \
-            https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9/archive/refs/heads/lineage-19.1.tar.gz
-          tar xzf tc.tar.gz -C toolchain --strip-components=1
+          git clone --depth 1 \
+            https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9 \
+            toolchain
           find toolchain -name "arm-linux-androideabi-gcc" -type f
 
       - name: Build kernel
